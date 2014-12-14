@@ -11,7 +11,7 @@ mysql -u root -p
 ``` sql
 CREATE DATABASE JMS
 CREATE USER 'username'@'localhost' IDENTIFIED BY 'password'
-GRANT ALL PRIVILEGES ON JMS . * TO 'jms'@'localhost';
+GRANT ALL PRIVILEGES ON JMS . * TO 'username'@'localhost';
 ``` 
 
 Remember the database name, username, and password as you will need to enter these details into the settings.py file of the JMS django project.
