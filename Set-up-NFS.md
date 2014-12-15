@@ -2,7 +2,8 @@ The JMS requires that an NFS is mounted on all nodes of the cluster that it mana
 
 Setting up NFS may be different depending on the linux distribution you are using. On Ubuntu 14.04, the following process can be followed:
 
-Set up one of the machines as the NFS server:
+### 1. Set up the NFS server
+You can select any node to act as the NFS server. On your selected node, do the following:
 ``` bash
 sudo apt-get install nfs-kernel-server
 sudo mkdir -p /NFS/JMS
@@ -18,8 +19,9 @@ Restart the NFS server:
 ``` bash
 sudo service nfs-kernel-server restart
 ```
-  
-On each client node, do the following:
+
+### 2. Set up the NFS clients
+On all the other nodes, do the following:
 ``` bash
 sudo apt-get install nfs-common
 sudo mkdir -p /NFS/JMS
