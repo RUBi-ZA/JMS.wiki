@@ -25,7 +25,7 @@ To set up your head node as a compute node, simply create the file `/var/spool/t
 ```
 <hostname> np=<num_cores>
 ```
-Where <hostname> is the name of the head node and <num_cores> is the number of processors available on the head node. The nodes file will be used to add other nodes in the same way later. For the head node to communicate the a compute node, the pbs_mom process needs to be started on the compute node. As we are setting up the head node as a compute node, simply run:
+Where \<hostname> is the name of the head node and <num_cores> is the number of processors available on the head node. The nodes file will be used to add other nodes in the same way later. For the head node to communicate the a compute node, the pbs_mom process needs to be started on the compute node. As we are setting up the head node as a compute node, simply run:
 ```
 sudo service pbs_mom start
 ```
