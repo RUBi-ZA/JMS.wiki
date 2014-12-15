@@ -1,4 +1,4 @@
-The JMS requires that an NFS is mounted on all nodes of the cluster that it manages (including the master node). This is so that each node in the cluster has access to the files required to run jobs. If you are installing the JMS on a single machine (where that machine acts as the master and the slave of the cluster), this is obviously not necessary.
+The JMS requires that an NFS is mounted on all nodes of the cluster that it manages (including the master node). This is so that each node in the cluster has access to the files required to run jobs. If you are installing the JMS on a single machine (where that machine acts as the master **and the only slave** of the cluster), this is obviously not necessary.
 
 Setting up NFS may be different depending on the linux distribution you are using. On Ubuntu 14.04, the following process can be followed:
 
