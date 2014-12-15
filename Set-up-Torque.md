@@ -25,10 +25,10 @@ To set up your head node as a compute node, simply create the file `/var/spool/t
 ```
 <hostname> np=<num_cores>
 ```
-Where \<hostname> is the name of the head node and <num_cores> is the number of processors available on the head node. The nodes file will be used to add other nodes in the same way later. For the head node to communicate the a compute node, the pbs_mom process needs to be started on the compute node. As we are setting up the head node as a compute node, simply run:
+Where \<hostname> is the name of the head node and \<num_cores> is the number of processors available on the head node. The nodes file will be used to add other nodes in the same way later. For the head node to communicate the a compute node, the pbs_mom process needs to be started on the compute node. As we are setting up the head node as a compute node, simply run:
 ```
 sudo service pbs_mom start
 ```
 If you check the state of your nodes, you should now have one node with it's state displaying as "free". Check the state by using the `qnodes` command.
 
-### 3. Set up the prologue and epilogue scripts
+If the above has worked, Torque has installed correctly. From here, you can continue installing the JMS. Once the JMS is installed, you can add additional nodes from the web interface via the "Settings" tab. This will still require some manual steps, but the JMS will provide you with specific instructions for setting up each of the nodes.
