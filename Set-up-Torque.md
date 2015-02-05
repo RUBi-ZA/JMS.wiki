@@ -36,12 +36,12 @@ sudo kill -9 26543
 sudo kill -9 26696
 ```
 
-Run the following command to start pbs_server in "create" mode:
+Run the following command to start `pbs_server` in "create" mode:
 ``` bash
 sudo pbs_server -t create
 ```
 
-This will initialize a new PBS database, which will store your server and queue settings. You can set up pbs_server settings and queues using the `qmgr` command (see Torque documentation for this) or you can do it via the JMS settings page. Either way, you should at least set a server administrator using `qmgr`:
+This will initialize a new PBS database, which will store your server and queue settings. You can set up `pbs_server` settings and queues using the `qmgr` command (see Torque documentation for this) or you can do it via the JMS settings page. Either way, you should at least set a server administrator using `qmgr`:
 ``` bash
 qmgr -c "set server managers = your_username@torqueserver"
 qmgr -c "set server operators = your_username@torqueserver"
@@ -49,9 +49,9 @@ qmgr -c "set server operators = your_username@torqueserver"
 
 Restart the server:
 ``` bash
-qterm
-pbs_server
-pbs_sched
+sudo qterm
+sudo pbs_server
+sudo pbs_sched
 ```
 
 Normally there would be more configuration to do on the server to get Torque working, but the JMS will allow us to do that from the web interface later.
@@ -75,3 +75,12 @@ kill -9 <PID>
 pbs_mom
 ```
 
+### 3. Finally...
+
+On the head node, restart `pbs_server` and `pbs_sched`:
+Restart the server:
+``` bash
+sudo qterm
+sudo pbs_server
+sudo pbs_sched
+```
