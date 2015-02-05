@@ -2,7 +2,7 @@ If you already have Torque set up and working on your cluster, you can move on t
 
 You can follow our instructions for setting up Torque, or get instructions directly from the [Torque website](http://docs.adaptivecomputing.com/suite/8-0/basic/help.htm#topics/hpcSuiteInstall/manual/1-installing/installingTorque.htm%3FTocPath%3DTORQUE%2520Resource%2520Manager%7CInstallation%2520and%2520configuration%7CTORQUE%2520installation%2520overview%7C_____2).
 
-The following instructions are for setting up Torque on Ubuntu 12.04+.
+The following instructions are for setting up Torque on Ubuntu 12.04+ (they may also work for earlier versions of Ubuntu).
 
 ### 1. On the head node
 
@@ -57,4 +57,21 @@ pbs_sched
 Normally there would be more configuration to do on the server to get Torque working, but the JMS will allow us to do that from the web interface later.
 
 ### 2. On the compute nodes
+
+Install the required packages:
+``` bash
+sudo apt-get install torque-client torque-mom
+```
+
+Set the server name in `/var/spool/torque/server_name` to `torqueserver` and add the following entry to `/etc/hosts`:
+``` bash
+123.1.2.3 torqueserver
+```
+
+If `pbs_mom` is running, kill it and start it again:
+``` bash
+ps -aux | grep pbs_mom
+kill -9 <PID>
+pbs_mom
+```
 
