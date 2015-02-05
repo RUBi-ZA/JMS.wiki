@@ -77,6 +77,16 @@ pbs_mom
 
 ### 3. Finally...
 
+You will need to make sure you can ping the node based on its hostname (or which ever name you use when you add it via the JMS later):
+``` bash
+ping node_hostname
+```
+
+If pinging fails, add the node IP address and hostname to `/etc/hosts`:
+``` bash
+<node_ip_address> <node_hostname>
+```
+
 On the head node, restart `pbs_server` and `pbs_sched`:
 Restart the server:
 ``` bash
